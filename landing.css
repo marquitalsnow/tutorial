@@ -1,0 +1,378 @@
+/* Landing page: the three doors */
+
+.landing {
+  background:
+    radial-gradient(
+      1000px 600px at 50% -10%,
+      rgba(230, 194, 122, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 80% 110%,
+      rgba(195, 166, 255, 0.09),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px 500px at 15% 90%,
+      rgba(139, 224, 197, 0.06),
+      transparent 60%
+    ),
+    var(--bg);
+  position: relative;
+}
+
+/* Soft drifting stars */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent 50%),
+    radial-gradient(1px 1px at 70% 20%, rgba(255, 255, 255, 0.7), transparent 50%),
+    radial-gradient(1.5px 1.5px at 40% 70%, rgba(255, 255, 255, 0.6), transparent 50%),
+    radial-gradient(1px 1px at 85% 60%, rgba(255, 255, 255, 0.5), transparent 50%),
+    radial-gradient(1.2px 1.2px at 10% 85%, rgba(255, 255, 255, 0.7), transparent 50%),
+    radial-gradient(1px 1px at 60% 85%, rgba(255, 255, 255, 0.5), transparent 50%),
+    radial-gradient(1.2px 1.2px at 92% 35%, rgba(255, 255, 255, 0.6), transparent 50%);
+  opacity: 0.55;
+  z-index: 0;
+  animation: driftStars 60s linear infinite;
+}
+@keyframes driftStars {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, -60px, 0); }
+}
+
+.glow {
+  position: fixed;
+  left: 50%;
+  top: 35%;
+  width: 800px;
+  height: 800px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    closest-side,
+    rgba(230, 194, 122, 0.12),
+    transparent 70%
+  );
+  filter: blur(20px);
+  pointer-events: none;
+  z-index: 0;
+  animation: glowPulse 8s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+}
+
+.landing__header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.6rem clamp(1.2rem, 4vw, 3rem);
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+
+.mark {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.landing__nav {
+  display: flex;
+  gap: 1.6rem;
+  font-size: 0.9rem;
+  color: var(--ink-dim);
+}
+.landing__nav a {
+  transition: color 0.2s var(--ease);
+}
+.landing__nav a:hover {
+  color: var(--ink);
+}
+
+.landing__main {
+  position: relative;
+  z-index: 1;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 clamp(1.2rem, 4vw, 3rem);
+}
+
+.intro {
+  min-height: calc(100vh - 90px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 0 2rem;
+  max-width: 720px;
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.6rem;
+  opacity: 0;
+  animation: reveal 0.8s var(--ease) 0.1s forwards;
+}
+
+.intro__title {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.8rem;
+  opacity: 0;
+  animation: reveal 0.9s var(--ease) 0.25s forwards;
+}
+.intro__title .accent {
+  background: linear-gradient(120deg, var(--accent-gold), var(--accent-violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-style: italic;
+}
+
+.intro__lede {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  color: var(--ink-dim);
+  max-width: 560px;
+  opacity: 0;
+  animation: reveal 0.9s var(--ease) 0.45s forwards;
+}
+.intro__lede em {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink);
+}
+
+.intro__hint {
+  margin-top: 3rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation:
+    reveal 0.9s var(--ease) 0.65s forwards,
+    bob 2.6s ease-in-out 1.6s infinite;
+}
+.intro__hint svg {
+  transition: transform 0.2s var(--ease);
+}
+.intro__hint:hover svg {
+  transform: translateY(2px);
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* ---------- DOORS ---------- */
+.doors {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  padding: 4rem 0 6rem;
+  align-items: end;
+}
+
+.door {
+  --color: var(--accent-gold);
+  display: block;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: reveal 1s var(--ease) forwards;
+  animation-delay: calc(0.8s + var(--door-delay));
+}
+.door--collab { --color: var(--accent-teal); }
+.door--curious { --color: var(--accent-violet); }
+
+.door__frame {
+  position: relative;
+  aspect-ratio: 2 / 3.2;
+  border-radius: 180px 180px 10px 10px;
+  padding: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0)),
+    linear-gradient(180deg, #1a1a24, #0e0e16);
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.03),
+    0 30px 60px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    border-color 0.5s var(--ease);
+}
+.door:hover .door__frame {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--color) 40%, transparent);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.03),
+    0 40px 80px rgba(0, 0, 0, 0.6),
+    0 0 60px color-mix(in srgb, var(--color) 15%, transparent);
+}
+
+.door__panel {
+  position: relative;
+  height: 100%;
+  border-radius: 170px 170px 6px 6px;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      color-mix(in srgb, var(--color) 30%, #1a1a22) 0%,
+      #13131b 45%,
+      #0c0c14 100%
+    );
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.2rem 1rem 1.5rem;
+  transition: transform 0.6s var(--ease), background 0.5s var(--ease);
+  transform-origin: left center;
+}
+.door:hover .door__panel {
+  transform: perspective(900px) rotateY(-8deg);
+}
+
+.door__number {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 3.6rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--color) 80%, #fff);
+  opacity: 0.9;
+  text-shadow: 0 0 30px color-mix(in srgb, var(--color) 40%, transparent);
+}
+
+.door__icon {
+  color: color-mix(in srgb, var(--color) 80%, #fff);
+  opacity: 0.7;
+  padding: 0.7rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--color) 30%, transparent);
+  background: rgba(0, 0, 0, 0.35);
+  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+.door:hover .door__icon {
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.door__handle {
+  position: absolute;
+  right: 14px;
+  top: 55%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color) 70%, #fff);
+  box-shadow:
+    0 0 0 3px rgba(0, 0, 0, 0.35),
+    0 0 20px color-mix(in srgb, var(--color) 50%, transparent);
+}
+
+.door__crack {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    transparent 48%,
+    color-mix(in srgb, var(--color) 80%, #fff) 50%,
+    transparent 52%
+  );
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+.door:hover .door__crack {
+  opacity: 0.5;
+  animation: flicker 3s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.6; }
+}
+
+.door__caption {
+  margin-top: 1.4rem;
+  padding: 0 0.25rem;
+  transition: transform 0.4s var(--ease);
+}
+.door:hover .door__caption {
+  transform: translateY(-2px);
+}
+.door__caption h2 {
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
+}
+.door__caption p {
+  margin-top: 0.35rem;
+  color: var(--ink-dim);
+  font-size: 0.92rem;
+}
+
+/* Click-to-open animation */
+.door.is-opening .door__panel {
+  transform: perspective(1000px) rotateY(-78deg);
+  transition: transform 0.7s var(--ease);
+}
+.door.is-opening .door__frame {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.03),
+    0 0 120px color-mix(in srgb, var(--color) 50%, transparent);
+}
+
+.landing__footer {
+  position: relative;
+  z-index: 1;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 1.5rem clamp(1.2rem, 4vw, 3rem) 2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+}
+.dot { opacity: 0.5; }
+
+@media (max-width: 820px) {
+  .doors {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 3rem 0 4rem;
+  }
+  .door__frame {
+    aspect-ratio: 2.6 / 3;
+    max-width: 360px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .door__caption {
+    text-align: center;
+  }
+  .intro { min-height: auto; padding: 3rem 0 2rem; }
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marquita — Just Curious</title>
+    <meta
+      name="description"
+      content="Poke around. There's easter eggs inside."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="curious.css" />
+  </head>
+  <body class="curious">
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="page-header">
+      <a href="index.html" class="backlink">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path
+            d="M19 12H5m0 0l6-6m-6 6l6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        back to doors
+      </a>
+      <div class="page-header__title">Door III — Just Curious</div>
+      <span class="page-header__status">
+        <span class="dot-live" aria-hidden="true"></span> online
+      </span>
+    </header>
+
+    <main class="terminal-wrap">
+      <section class="terminal" id="terminal" aria-live="polite">
+        <div class="terminal__chrome">
+          <span class="bulb bulb--r"></span>
+          <span class="bulb bulb--y"></span>
+          <span class="bulb bulb--g"></span>
+          <span class="terminal__name">marquita@curiosity — zsh</span>
+        </div>
+
+        <div class="terminal__screen" id="screen">
+          <!-- history appended here by JS -->
+        </div>
+
+        <form class="terminal__input" id="form" autocomplete="off">
+          <label for="cli" class="terminal__prompt">
+            <span class="terminal__who">visitor</span>
+            <span class="terminal__at">@</span>
+            <span class="terminal__host">curiosity</span>
+            <span class="terminal__sep">:~$</span>
+          </label>
+          <input
+            id="cli"
+            type="text"
+            name="cli"
+            autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            aria-label="Terminal input"
+          />
+          <span class="caret" aria-hidden="true"></span>
+        </form>
+      </section>
+
+      <aside class="hints">
+        <p>
+          Try:
+          <button data-cmd="help">help</button>
+          <button data-cmd="about">about</button>
+          <button data-cmd="hobbies">hobbies</button>
+          <button data-cmd="nowplaying">nowplaying</button>
+          <button data-cmd="coffee">coffee</button>
+          <button data-cmd="poem">poem</button>
+          <button data-cmd="secret">secret</button>
+        </p>
+        <p class="hints__whisper">
+          …or just start typing. ↑/↓ walks through what you've run.
+        </p>
+      </aside>
+    </main>
+
+    <footer class="page-footer">
+      <span>© 2026 Marquita</span>
+      <span class="dot">·</span>
+      <a href="index.html">back to the doors</a>
+      <span class="dot">·</span>
+      <span>type <code>exit</code> to go home</span>
+    </footer>
+
+    <script src="curious.js" defer></script>
+  </body>
+</html>

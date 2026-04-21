@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marquita — Collaborate</title>
+    <meta
+      name="description"
+      content="Let's build something neither of us could alone."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="collaborate.css" />
+  </head>
+  <body class="collab">
+    <!-- Animated gradient blobs -->
+    <div class="blobs" aria-hidden="true">
+      <div class="blob blob--1"></div>
+      <div class="blob blob--2"></div>
+      <div class="blob blob--3"></div>
+    </div>
+
+    <header class="page-header">
+      <a href="index.html" class="backlink">
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path
+            d="M19 12H5m0 0l6-6m-6 6l6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        back to doors
+      </a>
+      <div class="page-header__title">Door II — Collaborate</div>
+      <a href="#pitch" class="btn btn--primary">Pitch me</a>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <p class="eyebrow reveal">door II · collaborate</p>
+        <h1 class="hero__title reveal" style="--delay: 100ms">
+          Two brains,<br />
+          <span class="accent">one weird idea.</span>
+        </h1>
+        <p class="hero__lede reveal" style="--delay: 220ms">
+          Some of my favourite work lives outside the 9‑to‑5: open source,
+          tiny tools, essays, the occasional physical object. If you've got a
+          half‑baked idea and a spark of conviction, I'd love to hear it.
+        </p>
+        <div class="hero__cta reveal" style="--delay: 340ms">
+          <a href="#pitch" class="btn btn--primary">
+            Tell me the idea
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path
+                d="M5 12h14m0 0l-6-6m6 6l-6 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+          <span class="hero__meta">
+            usually replies same week · sometimes same hour
+          </span>
+        </div>
+      </section>
+
+      <!-- Marquee of interests -->
+      <section class="marquee" aria-label="Things I'm into">
+        <div class="marquee__track">
+          <span>design systems</span><span>·</span>
+          <span>tiny tools</span><span>·</span>
+          <span>local‑first software</span><span>·</span>
+          <span>typography</span><span>·</span>
+          <span>zines</span><span>·</span>
+          <span>CLI toys</span><span>·</span>
+          <span>climate UX</span><span>·</span>
+          <span>education</span><span>·</span>
+          <span>games as essays</span><span>·</span>
+          <!-- duplicate for seamless loop -->
+          <span>design systems</span><span>·</span>
+          <span>tiny tools</span><span>·</span>
+          <span>local‑first software</span><span>·</span>
+          <span>typography</span><span>·</span>
+          <span>zines</span><span>·</span>
+          <span>CLI toys</span><span>·</span>
+          <span>climate UX</span><span>·</span>
+          <span>education</span><span>·</span>
+          <span>games as essays</span><span>·</span>
+        </div>
+      </section>
+
+      <!-- What I'm into right now -->
+      <section class="topics">
+        <header class="section-head">
+          <h2>What I'm into right now</h2>
+          <p>
+            A loose inventory of obsessions. If any of these light you up,
+            we'll probably get along.
+          </p>
+        </header>
+
+        <div class="topics__grid">
+          <article class="topic">
+            <div class="topic__label">Studio</div>
+            <h3>Local‑first tools for teams</h3>
+            <p>
+              Software that works offline, syncs when it can, and treats your
+              data like it belongs to <em>you</em>. CRDTs, SQLite, and a lot of
+              opinions about sync protocols.
+            </p>
+          </article>
+
+          <article class="topic">
+            <div class="topic__label">Craft</div>
+            <h3>Type & the reading web</h3>
+            <p>
+              I think the web can be a genuinely lovely place to read. Variable
+              fonts, optical sizing, and the slow return of the essay form.
+            </p>
+          </article>
+
+          <article class="topic">
+            <div class="topic__label">Field</div>
+            <h3>Climate‑adjacent software</h3>
+            <p>
+              Not another carbon calculator — tools that help researchers,
+              policy folks, and small operators actually <em>do</em> their
+              work better.
+            </p>
+          </article>
+
+          <article class="topic">
+            <div class="topic__label">Play</div>
+            <h3>Small experimental games</h3>
+            <p>
+              Games that take 15 minutes, say one interesting thing, and
+              leave. I'm slowly learning Godot for this express purpose.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- What I'm currently tinkering with -->
+      <section class="tinkering">
+        <header class="section-head">
+          <h2>On the workbench</h2>
+          <p>Projects in various states of completion. Joiners welcome.</p>
+        </header>
+
+        <ul class="tinkering__list">
+          <li>
+            <span class="tinkering__status tinkering__status--alpha">alpha</span>
+            <div>
+              <h4>Margins</h4>
+              <p>
+                A reading app that treats annotations as first‑class citizens.
+                Looking for a backend collaborator who loves sync.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="tinkering__status tinkering__status--sketch">sketch</span>
+            <div>
+              <h4>A field guide to calm software</h4>
+              <p>
+                A long essay / mini‑site about design principles for
+                non‑intrusive tools. Looking for an illustrator.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="tinkering__status tinkering__status--live">live</span>
+            <div>
+              <h4>tinyfont.css</h4>
+              <p>
+                A 1KB stylesheet of nicely‑paired system font stacks. Open
+                source, MIT, contributions welcome.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="tinkering__status tinkering__status--cooking">cooking</span>
+            <div>
+              <h4>Sunday Letters</h4>
+              <p>
+                A monthly zine about craft and software. Looking for guest
+                writers — short pieces, strong opinions.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Pitch form -->
+      <section id="pitch" class="pitch">
+        <div class="pitch__inner">
+          <p class="eyebrow">send me the idea</p>
+          <h2>
+            Three boxes,<br />
+            <span class="accent">no pressure.</span>
+          </h2>
+          <p class="pitch__lede">
+            Scribble it out. Don't worry about making it sound impressive —
+            the rough version is usually the right version.
+          </p>
+
+          <form
+            class="pitch__form"
+            onsubmit="event.preventDefault(); this.querySelector('.pitch__sent').hidden = false; this.querySelector('button').disabled = true;"
+          >
+            <label>
+              <span>Your name</span>
+              <input type="text" placeholder="what should I call you?" required />
+            </label>
+
+            <label>
+              <span>How to reach you</span>
+              <input type="text" placeholder="email, @handle, pigeon" required />
+            </label>
+
+            <label>
+              <span>The idea</span>
+              <textarea
+                rows="5"
+                placeholder="a sentence is plenty. a paragraph is great."
+                required
+              ></textarea>
+            </label>
+
+            <div class="pitch__submit">
+              <button type="submit" class="btn btn--primary">
+                Send it
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                  <path
+                    d="M5 12h14m0 0l-6-6m6 6l-6 6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <span class="pitch__or">
+                or just email
+                <a href="mailto:hello@example.com">hello@example.com</a>
+              </span>
+            </div>
+
+            <p class="pitch__sent" hidden>
+              Got it. Thanks — I'll reply soon. ✦
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>© 2026 Marquita</span>
+      <span class="dot">·</span>
+      <a href="index.html">back to the doors</a>
+    </footer>
+  </body>
+</html>
