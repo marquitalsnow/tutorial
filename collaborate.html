@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collaborate — Marquita Snow</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background: #0c0a14;
+      overflow-x: hidden;
+    }
+
+    /* Animated orb background */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+    }
+
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: #6b21a8;
+      top: -200px; left: -100px;
+      animation: drift1 18s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: #0f766e;
+      bottom: -150px; right: -100px;
+      animation: drift2 22s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 300px; height: 300px;
+      background: #c026d3;
+      top: 40%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: drift3 14s ease-in-out infinite alternate;
+      opacity: 0.1;
+    }
+
+    @keyframes drift1 { to { transform: translate(80px, 120px); } }
+    @keyframes drift2 { to { transform: translate(-60px, -80px); } }
+    @keyframes drift3 { to { transform: translate(-30%, -40%); opacity: 0.18; } }
+
+    body { animation: pageIn 0.6s ease forwards; }
+    @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      background: rgba(12, 10, 20, 0.7);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      color: var(--off-white);
+    }
+
+    .back-link {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(200, 100, 255, 0.6);
+      transition: color 0.2s ease;
+      cursor: pointer;
+    }
+    .back-link:hover { color: #d8b4fe; }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 7rem 2.5rem 5rem;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 6rem;
+    }
+
+    .hero-left {
+      opacity: 0;
+      animation: slideIn 0.8s ease forwards 0.2s;
+    }
+
+    .hero-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #a78bfa;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--off-white);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      background: linear-gradient(135deg, #a78bfa, #67e8f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-right {
+      opacity: 0;
+      animation: slideIn 0.8s ease forwards 0.45s;
+    }
+
+    .hero-body {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(245, 240, 232, 0.5);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #a78bfa;
+      transition: gap 0.3s ease, color 0.3s ease;
+      cursor: pointer;
+    }
+    .contact-cta::after {
+      content: '→';
+      transition: transform 0.3s ease;
+    }
+    .contact-cta:hover {
+      color: #d8b4fe;
+      gap: 1.1rem;
+    }
+    .contact-cta:hover::after {
+      transform: translateX(4px);
+    }
+
+    /* Project cards */
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(167, 139, 250, 0.45);
+      margin-bottom: 2rem;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(167, 139, 250, 0.1);
+    }
+
+    .project-card {
+      background: #0c0a14;
+      padding: 2rem;
+      transition: background 0.4s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #a78bfa, #67e8f9);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .project-card:hover {
+      background: rgba(167, 139, 250, 0.04);
+    }
+    .project-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .project-type {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(167, 139, 250, 0.4);
+      margin-bottom: 0.8rem;
+    }
+
+    .project-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--off-white);
+      line-height: 1.2;
+    }
+
+    .project-desc {
+      margin-top: 0.7rem;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: rgba(245, 240, 232, 0.38);
+    }
+
+    .project-tags {
+      margin-top: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+      border: 1px solid rgba(167, 139, 250, 0.2);
+      color: rgba(167, 139, 250, 0.55);
+    }
+
+    /* Open invitation */
+    .invite {
+      margin-top: 5rem;
+      padding: 3rem;
+      border: 1px solid rgba(167, 139, 250, 0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .invite::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 0% 100%, rgba(167, 139, 250, 0.06), transparent 60%);
+      pointer-events: none;
+    }
+
+    .invite-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--off-white);
+      margin-bottom: 1rem;
+    }
+
+    .invite-body {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: rgba(245, 240, 232, 0.45);
+      max-width: 480px;
+      margin-bottom: 1.5rem;
+    }
+
+    .invite-link {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #a78bfa;
+      border-bottom: 1px solid rgba(167, 139, 250, 0.3);
+      padding-bottom: 2px;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .invite-link:hover {
+      color: #d8b4fe;
+      border-color: #a78bfa;
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .overlay {
+      position: fixed; inset: 0;
+      background: #0c0a14;
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .overlay.active { opacity: 1; pointer-events: all; }
+
+    @media (max-width: 680px) {
+      .hero { grid-template-columns: 1fr; gap: 2rem; }
+      .projects { grid-template-columns: 1fr; }
+      .container { padding: 6rem 1.5rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <nav class="nav">
+    <span class="nav-name">Marquita Snow</span>
+    <span class="back-link" onclick="goBack()">← All doors</span>
+  </nav>
+
+  <div class="container">
+    <div class="hero">
+      <div class="hero-left">
+        <p class="hero-tag">Open to collaboration</p>
+        <h1 class="hero-title">
+          Ideas are better<br>built <em>together.</em>
+        </h1>
+      </div>
+      <div class="hero-right">
+        <p class="hero-body">
+          I love working with people who care deeply about what they make. Whether it's an early concept, a stubborn problem, or something entirely undefined — I'm interested.
+        </p>
+        <a class="contact-cta" href="mailto:hello@marquitasnow.com">Start a conversation</a>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <p class="section-label">Recent work</p>
+      <div class="projects">
+        <div class="project-card">
+          <div class="project-type">Product · Design System</div>
+          <div class="project-name">Meridian Design Language</div>
+          <div class="project-desc">A composable token-based system used across five products and three platforms. Built for scale, maintained with care.</div>
+          <div class="project-tags">
+            <span class="tag">Figma</span>
+            <span class="tag">React</span>
+            <span class="tag">Tokens</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-type">Research · Strategy</div>
+          <div class="project-name">Onboarding Re-imagined</div>
+          <div class="project-desc">End-to-end rethink of a complex SaaS onboarding flow. 12 weeks, 40 interviews, one elegant solution.</div>
+          <div class="project-tags">
+            <span class="tag">User Research</span>
+            <span class="tag">Prototyping</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-type">Brand · Identity</div>
+          <div class="project-name">Solstice Creative Studio</div>
+          <div class="project-desc">Visual identity and web presence for an independent creative studio. Art direction, typography, motion.</div>
+          <div class="project-tags">
+            <span class="tag">Branding</span>
+            <span class="tag">Motion</span>
+            <span class="tag">Web</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-type">Open Source · Tool</div>
+          <div class="project-name">Figma → Code Bridge</div>
+          <div class="project-desc">A small plugin that exports design tokens directly into a structured JSON format ready for engineering handoff.</div>
+          <div class="project-tags">
+            <span class="tag">Plugin</span>
+            <span class="tag">TypeScript</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="invite reveal">
+      <h2 class="invite-title">What are you building?</h2>
+      <p class="invite-body">
+        I'm always open to interesting conversations — even if you don't have a defined project yet. If something is pulling at you, let's talk it through.
+      </p>
+      <a class="invite-link" href="mailto:hello@marquitasnow.com">hello@marquitasnow.com</a>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <script>
+    function goBack() {
+      const o = document.getElementById('overlay');
+      o.classList.add('active');
+      setTimeout(() => { window.location.href = 'index.html'; }, 400);
+    }
+
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => io.observe(r));
+  </script>
+</body>
+</html>

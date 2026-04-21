@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Just Curious — Marquita Snow</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background: #0d0a07;
+      overflow-x: hidden;
+    }
+
+    /* Star field canvas */
+    #stars {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    body { animation: pageIn 0.7s ease forwards; }
+    @keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      background: rgba(13, 10, 7, 0.6);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      color: var(--off-white);
+    }
+
+    .back-link {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(201, 168, 76, 0.5);
+      transition: color 0.2s ease;
+      cursor: pointer;
+    }
+    .back-link:hover { color: var(--gold-light); }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 0 2.5rem 5rem;
+    }
+
+    /* Full-height opening */
+    .opening {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 5rem;
+    }
+
+    .greeting {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.4s;
+      margin-bottom: 1.5rem;
+    }
+
+    .opening-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--off-white);
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.6s;
+      margin-bottom: 2rem;
+    }
+
+    .opening-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .scroll-hint {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(201, 168, 76, 0.35);
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1.4s;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .scroll-hint::before {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 2s ease-in-out infinite 2s;
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 0.8; transform: scaleY(1.2); }
+    }
+
+    /* Vignettes / story blocks */
+    .story {
+      padding: 5rem 0;
+      border-top: 1px solid rgba(201, 168, 76, 0.07);
+    }
+
+    .story-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      color: rgba(201, 168, 76, 0.06);
+      line-height: 1;
+      margin-bottom: -1rem;
+      user-select: none;
+    }
+
+    .story-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(201, 168, 76, 0.4);
+      margin-bottom: 1.2rem;
+    }
+
+    .story-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 300;
+      color: var(--off-white);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .story-body {
+      font-size: 0.92rem;
+      line-height: 1.85;
+      color: rgba(245, 240, 232, 0.45);
+    }
+
+    .story-body strong {
+      color: rgba(245, 240, 232, 0.75);
+      font-weight: 400;
+    }
+
+    /* Floating thing list */
+    .things {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+
+    .thing {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: rgba(245, 240, 232, 0.55);
+      padding: 0.4rem 0.9rem;
+      border: 1px solid rgba(201, 168, 76, 0.12);
+      transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+      cursor: default;
+    }
+    .thing:hover {
+      color: var(--gold-light);
+      border-color: rgba(201, 168, 76, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* Closing */
+    .closing {
+      padding: 5rem 0 3rem;
+      text-align: center;
+    }
+
+    .closing-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 300;
+      color: var(--off-white);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .closing-sub {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: rgba(245, 240, 232, 0.38);
+      margin-bottom: 2rem;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .doors-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      transition: gap 0.3s ease;
+      cursor: pointer;
+    }
+    .doors-link::after { content: '→'; transition: transform 0.3s ease; }
+    .doors-link:hover { gap: 1rem; }
+    .doors-link:hover::after { transform: translateX(4px); }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(16px); }
+    }
+
+    .overlay {
+      position: fixed; inset: 0;
+      background: #0d0a07;
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .overlay.active { opacity: 1; pointer-events: all; }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 1.5rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <nav class="nav">
+    <span class="nav-name">Marquita Snow</span>
+    <span class="back-link" onclick="goBack()">← All doors</span>
+  </nav>
+
+  <div class="container">
+    <div class="opening">
+      <p class="greeting">Hello, wanderer</p>
+      <h1 class="opening-title">
+        No agenda.<br>
+        Just <em>me.</em>
+      </h1>
+      <div class="scroll-hint">Scroll to explore</div>
+    </div>
+
+    <div class="story reveal">
+      <div class="story-num">01</div>
+      <p class="story-label">The short version</p>
+      <h2 class="story-heading">I make things that feel right.</h2>
+      <p class="story-body">
+        I've spent my career at the intersection of design and technology — not because I had a plan, but because <strong>I couldn't stop making things.</strong> Websites, systems, stories, tools. Whatever the problem needed.
+        <br><br>
+        I care about the quality of the thing. Not just whether it works, but whether it's <strong>beautiful to use</strong> — whether it respects the person on the other side.
+      </p>
+    </div>
+
+    <div class="story reveal">
+      <div class="story-num">02</div>
+      <p class="story-label">A few things I love</p>
+      <h2 class="story-heading">What pulls at me.</h2>
+      <div class="things">
+        <span class="thing">Letterpress printing</span>
+        <span class="thing">Long walks without a destination</span>
+        <span class="thing">Vintage typography specimens</span>
+        <span class="thing">Jazz that doesn't announce itself</span>
+        <span class="thing">Minimal tools used deeply</span>
+        <span class="thing">Footnotes in footnotes</span>
+        <span class="thing">The smell of old books</span>
+        <span class="thing">Very good coffee, made slowly</span>
+        <span class="thing">Brutalist architecture</span>
+        <span class="thing">Unsolved problems</span>
+      </div>
+    </div>
+
+    <div class="story reveal">
+      <div class="story-num">03</div>
+      <p class="story-label">How I think</p>
+      <h2 class="story-heading">Slow is fast.</h2>
+      <p class="story-body">
+        I've learned that the best work comes from <strong>resisting the urge to rush</strong>. The right question asked early saves weeks. A constraint understood deeply becomes a compass.
+        <br><br>
+        I'm drawn to work that asks hard questions and to people who aren't afraid to sit with uncertainty before reaching for an answer.
+      </p>
+    </div>
+
+    <div class="story reveal">
+      <div class="story-num">04</div>
+      <p class="story-label">Right now</p>
+      <h2 class="story-heading">What I'm thinking about.</h2>
+      <p class="story-body">
+        The way interfaces are becoming ambient. The difference between <strong>complexity and complication</strong>. Whether we're building tools that make us more human or less. The particular texture of dusk in autumn.
+        <br><br>
+        If any of that sounds interesting, say hello.
+      </p>
+    </div>
+
+    <div class="closing reveal">
+      <h2 class="closing-title">Want to know more?</h2>
+      <p class="closing-sub">There are other doors. Each one is different.</p>
+      <span class="doors-link" onclick="goBack()">Back to the entrance</span>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <script>
+    // Star field
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initStars() {
+      stars = [];
+      for (let i = 0; i < 180; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.2 + 0.2,
+          alpha: Math.random() * 0.6 + 0.1,
+          speed: Math.random() * 0.0003 + 0.0001,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+
+    function drawStars(t) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        const a = s.alpha * (0.5 + 0.5 * Math.sin(t * s.speed * 1000 + s.phase));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 220, 120, ${a})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(drawStars);
+    }
+
+    resize();
+    initStars();
+    requestAnimationFrame(drawStars);
+    window.addEventListener('resize', () => { resize(); initStars(); });
+
+    // Subtle parallax on scroll
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      canvas.style.transform = `translateY(${y * 0.25}px)`;
+    });
+
+    // Back nav
+    function goBack() {
+      const o = document.getElementById('overlay');
+      o.classList.add('active');
+      setTimeout(() => { window.location.href = 'index.html'; }, 400);
+    }
+
+    // Reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    reveals.forEach(r => io.observe(r));
+  </script>
+</body>
+</html>
